@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#635bff">
+  <title>FocusList — To-do App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">✓</span><span>FocusList</span></div>
+      <p class="side-label">WORKSPACE</p>
+      <nav class="filters" aria-label="Task filters">
+        <button class="filter active" data-filter="all"><span>▦</span> All tasks <b id="allCount">0</b></button>
+        <button class="filter" data-filter="today"><span>☀</span> Today <b id="todayCount">0</b></button>
+        <button class="filter" data-filter="upcoming"><span>▣</span> Upcoming <b id="upcomingCount">0</b></button>
+        <button class="filter" data-filter="completed"><span>✓</span> Completed <b id="completedCount">0</b></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="tip-card"><div class="tip-icon">✦</div><strong>Small steps add up.</strong><p>Pick one important task and give it your focus.</p></div>
+        <div class="local-note">Your tasks stay on this device.</div>
+      </div>
+    </aside>
+
+    <section class="main-panel">
+      <header class="topbar">
+        <div><p class="eyebrow" id="dateLabel">YOUR DAY</p><h1 id="pageTitle">All tasks</h1></div>
+        <div class="top-actions"><span class="today-pill" id="todayPill"></span><button class="avatar" aria-label="FocusList">F</button></div>
+      </header>
+
+      <section class="welcome-row">
+        <div><h2>Make today count<span>.</span></h2><p>Keep your priorities clear and your momentum going.</p></div>
+        <div class="progress-card"><div class="progress-top"><span>Daily progress</span><strong id="progressText">0%</strong></div><div class="progress-track"><div id="progressBar"></div></div><small id="progressCaption">0 of 0 tasks completed</small></div>
+      </section>
+
+      <form id="taskForm" class="add-task">
+        <span class="plus">＋</span>
+        <input id="taskInput" type="text" maxlength="120" placeholder="What needs to get done?" autocomplete="off" required>
+        <input id="dueInput" type="date" aria-label="Due date">
+        <select id="priorityInput" aria-label="Priority"><option value="medium">Medium</option><option value="high">High</option><option value="low">Low</option></select>
+        <button type="submit" class="add-btn">Add task</button>
+      </form>
+
+      <div class="list-heading"><div><h3 id="listTitle">Your tasks</h3><span id="listSubtitle">A clear plan makes a clear mind.</span></div><div class="list-tools"><input id="searchInput" type="search" placeholder="Search tasks..." aria-label="Search tasks"><select id="sortSelect" aria-label="Sort tasks"><option value="date">Sort: Due date</option><option value="priority">Sort: Priority</option><option value="newest">Sort: Newest</option></select></div></div>
+      <div id="taskList" class="task-list"></div>
+      <div id="emptyState" class="empty-state"><div class="empty-icon">✧</div><h3>Nothing on your list</h3><p>Add a task above and start making progress.</p></div>
+      <footer><span>FOCUSLIST</span><span>One task at a time.</span></footer>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
